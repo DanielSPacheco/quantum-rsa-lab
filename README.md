@@ -70,4 +70,4 @@ Read [AGENTS.md](AGENTS.md) first.
 
 ## License
 
-To be decided.
+[MIT](LICENSE). Free to use, copy, and modify; just keep the copyright notice.
