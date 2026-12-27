@@ -3,3 +3,11 @@ def gcd(a: int, b: int) -> int:
     while b:
         a, b = b, a % b
     return abs(a)
+
+
+def extended_gcd(a: int, b: int) -> tuple[int, int, int]:
+    """Return (g, x, y) such that a*x + b*y = g = gcd(a, b)"""
+    if b == 0:
+        return a, 1, 0
+    g, x1, y1 = extended_gcd(b, a % b) # frist line call yourself recursively
+    return g, y1, x1 - (a // b) * y1  # second line return the values of g, x, y
