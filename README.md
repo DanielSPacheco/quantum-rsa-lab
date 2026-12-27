@@ -1,10 +1,12 @@
+![Two sinusoidal waves, orange and blue, reinforcing and cancelling each other like a quantum interference pattern](assets/brand/hero-banner.png)
+
 # Quantum RSA Lab
 
 **Understanding Classical Cryptography, Quantum Computing, and the Future of Digital Security.**
 
 An open-source, interactive educational laboratory that explains RSA, prime factorization, quantum computing, Shor's algorithm, and what quantum computers could mean for modern cryptography.
 
-> **Status: Phase 0 — project skeleton only.** No module is implemented yet. See the [roadmap](#roadmap).
+> **Status: Phase 1 in progress.** Modular arithmetic (`gcd`, `extended_gcd`, `modinv`) is implemented and tested; modular exponentiation, RSA, and the other modules are next. See the [roadmap](#roadmap).
 
 ## What this project is (and is not)
 
@@ -13,6 +15,16 @@ An open-source, interactive educational laboratory that explains RSA, prime fact
 - **Honesty rules:** simulated quantum runs are always labeled as simulations; resource estimates are always labeled theoretical and assumption-dependent, and are taken from cited papers, never invented.
 
 ## Learning path
+
+```mermaid
+flowchart LR
+    M1["1 · Classical<br/>cryptography"] --> M2["2 · Qubits<br/>and gates"]
+    M2 --> M3["3 · Interference"]
+    M3 --> M4["4 · QFT"]
+    M4 --> M5["5 · Shor's<br/>algorithm"]
+    M5 --> M6["6 · Classical<br/>vs. quantum"]
+    M6 --> M7["7 · Resource<br/>estimator"]
+```
 
 | # | Module | You will learn |
 |---|--------|----------------|
@@ -28,8 +40,8 @@ An open-source, interactive educational laboratory that explains RSA, prime fact
 
 | Phase | Deliverable | Status |
 |-------|-------------|--------|
-| 0 | Skeleton, README, AI context file, toolchain | in progress |
-| 1 | Module 1: modular arithmetic, primes, toy RSA, factoring baselines | planned |
+| 0 | Skeleton, README, AI context file, toolchain | done |
+| 1 | Module 1: modular arithmetic, primes, toy RSA, factoring baselines | in progress |
 | 2 | Module 2: state-vector simulator and gates | planned |
 | 3 | Module 3: interference visualizations | planned |
 | 4 | Module 4: QFT | planned |
@@ -58,7 +70,15 @@ quantum-rsa-lab/
 └── README.md
 ```
 
-Dependencies point one way: `classical` → `quantum` → `visualization` → `dashboard` / `experiments`. `estimator` is standalone.
+Dependencies point one way. An arrow means "is used by": the quantum code reuses the classical number theory, plots only read results, and the UI sits on top. The estimator stands alone.
+
+```mermaid
+flowchart LR
+    classical["<b>classical</b><br/>number theory, RSA,<br/>factoring"] --> quantum["<b>quantum</b><br/>state vector, gates,<br/>QFT, Shor"]
+    quantum --> visualization["<b>visualization</b><br/>plots only"]
+    visualization --> ui["<b>dashboard</b> and<br/><b>experiments</b>"]
+    estimator["<b>estimator</b><br/>cited resource<br/>estimates"] --> ui
+```
 
 ## Planned stack
 
